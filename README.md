@@ -4,14 +4,16 @@
 
 A sketch. The thesis: an image is a cell. Computer vision is a formula. The result is composable, inspectable, reactive.
 
+> **Status:** no model is wired up. The code (`src/index.js`) declares vision cells and has a small similarity search; the YAML below is the design, and no Quilt runtime loads the `vision.*` kinds yet. The live page shows a mocked pipeline, not real recognition.
+
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Try it](https://img.shields.io/badge/try-live-7ec699)](https://superinstance.github.io/quilt/landing/quilt-vision.html)
 
-**[→ Try the vision cells live](https://superinstance.github.io/quilt/landing/quilt-vision.html)** — drop in an image, get caption + tags + objects.
+**[→ See the mocked demo](https://superinstance.github.io/quilt/landing/quilt-vision.html)** — drop in an image and watch stand-in captions, tags and objects flow.
 
 ---
 
-## ⚡ See it in 30 seconds
+## ⚡ The idea in 30 seconds
 
 ```yaml
 id: photo-analyzer
@@ -166,22 +168,17 @@ Three layers:
 ```bash
 git clone https://github.com/SuperInstance/quilt-vision
 cd quilt-vision
-node src/index.js examples/photo-analyzer.yaml
 ```
 
----
+```javascript
+// demo.mjs, in the repo root; run with: node demo.mjs
+import { VISION_KINDS, searchSimilar } from './src/index.js';
 
-## 📚 Examples
+console.log(Object.keys(VISION_KINDS));
+console.log(searchSimilar(new Map([['beach', [1, 0]], ['receipt', [0, 1]]]), [0.9, 0.1], 1));
+```
 
-```
-examples/
-├── photo-analyzer.yaml    caption + tags + objects
-├── receipt-scanner.yaml   OCR + amount extraction
-├── face-attributes.yaml   face detection + emotions
-├── color-palette.yaml     dominant color extraction
-├── accessibility.yaml     auto-caption every image
-└── inventory-tracker.yaml object detection + counting
-```
+What a real boat would need from this first is written down in [SUGGESTIONS.md](./SUGGESTIONS.md).
 
 ---
 
